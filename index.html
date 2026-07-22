@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bổ Ngữ Xu Hướng Kép - Đa Đáp Án</title>
+  <style>
+    :root {
+      --primary-color: #1e293b;
+      --accent-color: #2563eb;
+      --success-color: #16a34a;
+      --danger-color: #dc2626;
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --border-color: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-color);
+      color: #334155;
+      padding: 20px 10px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+    }
+
+    /* Quy tắc chung */
+    .rule-card {
+      background: #eff6ff;
+      border-left: 5px solid var(--accent-color);
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+
+    .rule-card h2 {
+      font-size: 1.2rem;
+      color: var(--accent-color);
+      margin-bottom: 8px;
+    }
+
+    .rule-card ul {
+      padding-left: 20px;
+    }
+
+    /* Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+
+    /* Thẻ từng Loại */
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: var(--primary-color);
+      color: #fff;
+      padding: 12px 20px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-header .badge {
+      background: var(--accent-color);
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .info-box {
+      background: #f1f5f9;
+      padding: 10px 15px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-size: 0.95rem;
+    }
+
+    .formula {
+      font-weight: bold;
+      color: #0f766e;
+    }
+
+    /* Từng câu hỏi */
+    .q-group {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px 15px;
+      margin-bottom: 12px;
+    }
+
+    .q-text {
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 200px;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      outline: none;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent-color);
+    }
+
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: background 0.2s;
+    }
+
+    .btn-check {
+      background: var(--accent-color);
+      color: white;
+    }
+
+    .btn-check:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-hint {
+      background: #f59e0b;
+      color: white;
+    }
+
+    .btn-hint:hover {
+      background: #d97706;
+    }
+
+    .btn-ans {
+      background: #64748b;
+      color: white;
+    }
+
+    .btn-ans:hover {
+      background: #475569;
+    }
+
+    .msg-box {
+      font-size: 0.9rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .msg-box.correct {
+      color: var(--success-color);
+      display: block;
+      font-weight: bold;
+    }
+
+    .msg-box.incorrect {
+      color: var(--danger-color);
+      display: block;
+      font-weight: bold;
+    }
+
+    .hint-box, .ans-box {
+      font-size: 0.88rem;
+      margin-top: 5px;
+      padding: 6px 10px;
+      border-radius: 4px;
+      display: none;
+    }
+
+    .hint-box {
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .ans-box {
+      background: #f0fdf4;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>📘 Bài Tập Bổ Ngữ Xu Hướng Kép (Chấp Nhận Đa Đáp Án)</h1>
+
+  <!-- QUY TẮC CHUNG -->
+  <div class="rule-card">
+    <h2>📌 Cấu trúc & Lỗi ngữ pháp cần tránh</h2>
+    <p><strong>Công thức:</strong> Động từ (V) + (上/下/进/出/回/过/起) + (来/去)</p>
+    <ul>
+      <li>📍 <strong>Tân ngữ NƠI CHỐN:</strong> Bắt buộc đứng <u>trước</u> 来/去 (VD: 走进教室来[cite: 6]).</li>
+      <li>📦 <strong>Tân ngữ SỰ VẬT:</strong> Có thể chọn 1 trong 3 vị trí đúng sau[cite: 6]:
+        <br>1️⃣ Đứng trước 来/去 (VD: 拿<strong>书</strong>进来)[cite: 6]
+        <br>2️⃣ Đứng sau 来/去 (VD: 拿进<strong>来</strong>书)[cite: 6]
+        <br>3️⃣ Dùng cấu trúc câu chữ 把 (VD: <strong>把</strong>书拿进来)[cite: 6]
+      </li>
+    </ul>
+  </div>
+
+  <div class="card-grid">
+
+    <!-- THẺ 1: 进来 / 进去 -->
+    <div class="card">
+      <div class="card-header">
+        <span>1. 进来 / 进去</span>
+        <span class="badge">Vào trong</span>
+      </div>
+      <div class="card-body">
+        <div class="info-box">
+          <span class="formula">V + 进来 / 进去</span>[cite: 6]<br>
+          • <strong>进来:</strong> Vào đây (gần người nói)[cite: 6] | • <strong>进去:</strong> Vào trong (xa người nói)[cite: 6]
+        </div>
+
+        <div class="q-group" 
+             data-ans='["把书拿进来", "拿书进来", "拿进来书"]' 
+             data-hint="Tân ngữ sự vật (sách/书) có 3 cách sắp xếp: dùng 把, đứng trước 来, hoặc đứng sau 来.">
+          <div class="q-text">1. Hãy mang sách vào đây (người nói ở trong phòng)[cite: 6]</div>
+          <div class="input-row">
+            <input type="text" placeholder="Nhập đáp án tiếng Trung...">
+            <button class="btn-check" onclick="checkAnswer(this)">Kiểm tra</button>
+            <button class="btn-hint" onclick="toggleBox(this, '.hint-box')">Gợi ý</button>
+            <button class="btn-ans" onclick="toggleBox(this, '.ans-box')">Xem đáp án</button>
+          </div>
+          <div class="msg-box"></div>
+          <div class="hint-box">💡 Gợi ý: Tân ngữ sự vật (书) có thể đứng trước 来, sau 来 hoặc đi với 把[cite: 6].</div>
+          <div class="ans-box">✅ Các đáp án đúng:<br>• 把书拿进来。[cite: 6]<br>• 拿书进来。[cite: 6]<br>• 拿进来书。[cite: 6]</div>
+        </div>
+
+        <div class="q-group" 
+             data-ans='["把这个拿进去", "拿这个进去", "拿进去 cái này"]' 
+             data-hint="Cái này = 这个 | Dùng 把 (把 cái này 拿进去) hoặc 拿 cái này 进去.">
+          <div class="q-text">2. Mang cái này vào trong (người nói ở ngoài)[cite: 6]</div>
+          <div class="input-row">
+            <input type="text" placeholder="Nhập đáp án tiếng Trung...">
+            <button class="btn-check" onclick="checkAnswer(this)">Kiểm tra</button>
+            <button class="btn-hint" onclick="toggleBox(this, '.hint-box')">Gợi ý</button>
+            <button class="btn-ans" onclick="toggleBox(this, '.ans-box')">Xem đáp án</button>
+          </div>
+          <div class="msg-box"></div>
+          <div class="hint-box">💡 Gợi ý: Cái này: 这个 | Mang vào trong: 拿进去[cite: 6]</div>
+          <div class="ans-box">✅ Các đáp án đúng:<br>• 把 cái này 拿进去。 -> 把 cái này 拿进去。[cite: 6]<br>• 拿 cái này 进去。[cite: 6]</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THẺ 3: 上来 / 上去 -->
+    <div class="card">
+      <div class="card-header">
+        <span>2. 上来 / 上去</span>
+        <span class="badge">Hướng lên</span>
+      </div>
+      <div class="card-body">
+        <div class="info-box">
+          <span class="formula">V + 上来 / 上去</span>[cite: 6]<br>
+          • <strong>上来:</strong> Lên đây (hướng về người nói ở trên)[cite: 6] | • <strong>上去:</strong> Lên đó[cite: 6]
+        </div>
+
+        <div class="q-group" 
+             data-ans='["他把书拿上来", "他拿书上来", "他拿上来书"]' 
+             data-hint="Tân ngữ sự vật (sách/书) có 3 cách sắp xếp với 拿上来.">
+          <div class="q-text">1. Anh ấy mang sách lên đây[cite: 6]</div>
+          <div class="input-row">
+            <input type="text" placeholder="Nhập đáp án tiếng Trung...">
+            <button class="btn-check" onclick="checkAnswer(this)">Kiểm tra</button>
+            <button class="btn-hint" onclick="toggleBox(this, '.hint-box')">Gợi ý</button>
+            <button class="btn-ans" onclick="toggleBox(this, '.ans-box')">Xem đáp án</button>
+          </div>
+          <div class="msg-box"></div>
+          <div class="hint-box">💡 Gợi ý: Có thể viết dạng câu 把, hoặc để 书 trước/sau 上来[cite: 6].</div>
+          <div class="ans-box">✅ Các đáp án đúng:<br>• 他把书拿上来。[cite: 6]<br>• 他拿书上来。[cite: 6]<br>• 他拿上来书。[cite: 6]</div>
+        </div>
+
+        <div class="q-group" 
+             data-ans='["把手机拿上来", "拿手机上来", "拿上来手机"]' 
+             data-hint="Điện thoại = 手机 | Mang lên đây = 拿上来">
+          <div class="q-text">2. Mang điện thoại lên đây[cite: 6]</div>
+          <div class="input-row">
+            <input type="text" placeholder="Nhập đáp án tiếng Trung...">
+            <button class="btn-check" onclick="checkAnswer(this)">Kiểm tra</button>
+            <button class="btn-hint" onclick="toggleBox(this, '.hint-box')">Gợi ý</button>
+            <button class="btn-ans" onclick="toggleBox(this, '.ans-box')">Xem đáp án</button>
+          </div>
+          <div class="msg-box"></div>
+          <div class="hint-box">💡 Gợi ý: Điện thoại: 手机 | Mang lên đây: 拿上来[cite: 6]</div>
+          <div class="ans-box">✅ Các đáp án đúng:<br>• 把手机拿上来。[cite: 6]<br>• 拿手机上来。[cite: 6]<br>• 拿上来手机。[cite: 6]</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THẺ 4: 下来 / 下去 -->
+    <div class="card">
+      <div class="card-header">
+        <span>3. 下来 / 下去</span>
+        <span class="badge">Hướng xuống</span>
+      </div>
+      <div class="card-body">
+        <div class="info-box">
+          <span class="formula">V + 下来 / 下去</span>[cite: 6]<br>
+          • <strong>下来:</strong> Xuống đây (người nói ở dưới)[cite: 6] | • <strong>下去:</strong> Xuống đó[cite: 6]
+        </div>
+
+        <div class="q-group" 
+             data-ans='["他把水拿下来", "他拿水下来", "他拿下来水"]' 
+             data-hint="Nước = 水 | Mang xuống đây = 拿下来">
+          <div class="q-text">1. Anh ấy mang nước xuống đây[cite: 6]</div>
+          <div class="input-row">
+            <input type="text" placeholder="Nhập đáp án tiếng Trung...">
+            <button class="btn-check" onclick="checkAnswer(this)">Kiểm tra</button>
+            <button class="btn-hint" onclick="toggleBox(this, '.hint-box')">Gợi ý</button>
+            <button class="btn-ans" onclick="toggleBox(this, '.ans-box')">Xem đáp án</button>
+          </div>
+          <div class="msg-box"></div>
+          <div class="hint-box">💡 Gợi ý: Nước: 水 | Mang xuống đây: 拿下来[cite: 6]</div>
+          <div class="ans-box">✅ Các đáp án đúng:<br>• 他把水拿下来。[cite: 6]<br>• 他拿水下来。[cite: 6]<br>• 他拿下来水。[cite: 6]</div>
+        </div>
+
+        <div class="q-group" 
+             data-ans='["把书包拿下来", "拿书包下来", "拿下来书包"]' 
+             data-hint="Cặp sách = 书包 | Mang xuống đây = 拿下来">
+          <div class="q-text">2. Mang cặp xuống đây[cite: 6]</div>
+          <div class="input-row">
+            <input type="text" placeholder="Nhập đáp án tiếng Trung...">
+            <button class="btn-check" onclick="checkAnswer(this)">Kiểm tra</button>
+            <button class="btn-hint" onclick="toggleBox(this, '.hint-box')">Gợi ý</button>
+            <button class="btn-ans" onclick="toggleBox(this, '.ans-box')">Xem đáp án</button>
+          </div>
+          <div class="msg-box"></div>
+          <div class="hint-box">💡 Gợi ý: Cặp: 书包 | Mang xuống đây: 拿下来[cite: 6]</div>
+          <div class="ans-box">✅ Các đáp án đúng:<br>• 把书包拿下来。[cite: 6]<br>• 拿书包下来。[cite: 6]<br>• 拿下来书包。[cite: 6]</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THẺ 5: 回来 / 回去 -->
+    <div class="card">
+      <div class="card-header">
+        <span>4. 回来 / 回去</span>
+        <span class="badge">Quay về</span>
+      </div>
+      <div class="card-body">
+        <div class="info-box">
+          <span class="formula">V + 回来 / 回去</span>[cite: 6]<br>
+          • <strong>回来:</strong> Về đây[cite: 6] | • <strong>回去:</strong> Về đó[cite: 6]
+        </div>
+
+        <div class="q-group" 
+             data-ans='["他把书带回来", "他带书回来", "他带回来书"]' 
+             data-hint="Mang về đây = 带回来 | Tân ngữ Sách = 书">
+          <div class="q-text">1. Anh ấy mang sách về đây[cite: 6]</div>
+          <div class="input-row">
+            <input type="text" placeholder="Nhập đáp án tiếng Trung...">
+            <button class="btn-check" onclick="checkAnswer(this)">Kiểm tra</button>
+            <button class="btn-hint" onclick="toggleBox(this, '.hint-box')">Gợi ý</button>
+            <button class="btn-ans" onclick="toggleBox(this, '.ans-box')">Xem đáp án</button>
+          </div>
+          <div class="msg-box"></div>
+          <div class="hint-box">💡 Gợi ý: Mang về đây: 带回来 | Tân ngữ: 书[cite: 6]</div>
+          <div class="ans-box">✅ Các đáp án đúng:<br>• 他把书带回来。[cite: 6]<br>• 他带书回来。[cite: 6]<br>• 他带回来书。[cite: 6]</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THẺ 6: 过来 / 过去 -->
+    <div class="card">
+      <div class="card-header">
+        <span>5. 过来 / 过去</span>
+        <span class="badge">Qua đây / Qua đó</span>
+      </div>
+      <div class="card-body">
+        <div class="info-box">
+          <span class="formula">V + 过来 / 过去</span>[cite: 6]<br>
+          • <strong>过来:</strong> Qua đây[cite: 6] | • <strong>过去:</strong> Qua đó[cite: 6]
+        </div>
+
+        <div class="q-group" 
+             data-ans='["他把东西拿过来", "他拿东西过来", "他拿过来东西"]' 
+             data-hint="Đồ đạc = 东西 | Mang qua đây = 拿过来">
+          <div class="q-text">1. Anh ấy mang đồ qua đây[cite: 6]</div>
+          <div class="input-row">
+            <input type="text" placeholder="Nhập đáp án tiếng Trung...">
+            <button class="btn-check" onclick="checkAnswer(this)">Kiểm tra</button>
+            <button class="btn-hint" onclick="toggleBox(this, '.hint-box')">Gợi ý</button>
+            <button class="btn-ans" onclick="toggleBox(this, '.ans-box')">Xem đáp án</button>
+          </div>
+          <div class="msg-box"></div>
+          <div class="hint-box">💡 Gợi ý: Đồ đạc: 东西 | Mang qua đây: 拿过来[cite: 6]</div>
+          <div class="ans-box">✅ Các đáp án đúng:<br>• 他把东西拿过来。[cite: 6]<br>• 他拿东西过来。[cite: 6]<br>• 他拿过来东西。[cite: 6]</div>
+        </div>
+
+        <div class="q-group" 
+             data-ans='["把笔拿过来给我", "拿笔过来给我"]' 
+             data-hint="Bút = 笔 | Đưa tôi = 给我">
+          <div class="q-text">2. Đưa tôi cái bút (Mang bút qua đây cho tôi)[cite: 6]</div>
+          <div class="input-row">
+            <input type="text" placeholder="Nhập đáp án tiếng Trung...">
+            <button class="btn-check" onclick="checkAnswer(this)">Kiểm tra</button>
+            <button class="btn-hint" onclick="toggleBox(this, '.hint-box')">Gợi ý</button>
+            <button class="btn-ans" onclick="toggleBox(this, '.ans-box')">Xem đáp án</button>
+          </div>
+          <div class="msg-box"></div>
+          <div class="hint-box">💡 Gợi ý: 把笔拿过来给我 hoặc 拿笔过来给我[cite: 6]</div>
+          <div class="ans-box">✅ Các đáp án đúng:<br>• 把笔拿过来给我。[cite: 6]<br>• 拿笔过来给我。[cite: 6]</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Kiểm tra đa đáp án
+  function checkAnswer(btn) {
+    const qGroup = btn.closest('.q-group');
+    const userVal = qGroup.querySelector('input').value.trim();
+    const ansList = JSON.parse(qGroup.getAttribute('data-ans'));
+    const msgBox = qGroup.querySelector('.msg-box');
+
+    // Làm sạch dấu chấm câu khi so sánh
+    const cleanUser = userVal.replace(/[。!！?？]/g, '');
+    const cleanAnswers = ansList.map(a => a.replace(/[。!！?？]/g, ''));
+
+    if (!cleanUser) {
+      msgBox.className = 'msg-box incorrect';
+      msgBox.innerText = '⚠️ Bạn chưa nhập đáp án!';
+      return;
+    }
+
+    if (cleanAnswers.includes(cleanUser)) {
+      msgBox.className = 'msg-box correct';
+      msgBox.innerText = '🎉 Chính xác! Bạn đã viết đúng cấu trúc.';
+    } else {
+      msgBox.className = 'msg-box incorrect';
+      msgBox.innerText = '❌ Chưa đúng rồi. Thử lại hoặc bấm "Xem đáp án" nhé!';
+    }
+  }
+
+  // Ẩn/Hiện Gợi ý & Đáp án
+  function toggleBox(btn, boxClass) {
+    const qGroup = btn.closest('.q-group');
+    const targetBox = qGroup.querySelector(boxClass);
+    const isVisible = targetBox.style.display === 'block';
+    
+    targetBox.style.display = isVisible ? 'none' : 'block';
+  }
+</script>
+
+</body>
+</html>
